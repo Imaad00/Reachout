@@ -1,5 +1,4 @@
 """Proofr assignment: a frugal cold-outreach tool. Flask + SQLite, no paid APIs, no keys."""
-
 import csv, io, json, os, re, smtplib, sqlite3, time
 from email.message import EmailMessage
 from pathlib import Path
@@ -7,13 +6,28 @@ from flask import Flask, Response, jsonify, request, send_from_directory
 from engine import emailer, guard, verifier
 from engine.matcher import Matcher
 
-BASE = Path(__file__).parent
-STARTUPS = {s["id"]: s for s in json.loads((BASE / "data/startups.json").read_text())}
+BASE = Path(__file__).resolve().parent
+
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+
+STORAGE_DIR = Path("/tmp/reachout") if IS_VERCEL else BASE
+STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = STORAGE_DIR / "outreach.db"
+OUTBOX_DIR = STORAGE_DIR / "outbox"
+
+STARTUPS = {
+    s["id"]: s
+    for s in json.loads(
+        (BASE / "data/startups.json").read_text()
+    )
+}
+
 app = Flask(__name__, static_folder="static")
 
 
 def db():
-    c = sqlite3.connect(BASE / "outreach.db")
+    c = sqlite3.connect(DB_PATH)
     c.row_factory = sqlite3.Row
     c.executescript(
         """CREATE TABLE IF NOT EXISTS profile(id INTEGER PRIMARY KEY, data TEXT);
@@ -356,10 +370,10 @@ def api_send_test():
     msg["From"] = os.environ.get("SMTP_USER", "reachout@localhost")
     msg["X-Reachout-Test"] = "true"
     msg.set_content(f"(Draft addressed to: {d.get('to', '')})\n\n" + d["body"])
-    (BASE / "outbox").mkdir(exist_ok=True)
-    (BASE / "outbox" / f"{int(time.time())}.eml").write_bytes(bytes(msg))
+    OUTBOX_DIR.mkdir(parents=True, exist_ok=True)
+    (OUTBOX_DIR / f"{time.time_ns()}.eml").write_bytes(bytes(msg))
     sent = False
-    if os.environ.get("SMTP_HOST"):
+    if not IS_VERCEL and os.environ.get("SMTP_HOST"):
         if me != os.environ.get("SMTP_USER", "").strip().lower():
             return (
                 jsonify(
