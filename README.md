@@ -27,8 +27,10 @@ Built for the **Proofr Founding Full-Stack Tech Internship assignment**, with Ma
 - [Getting started](#getting-started)
 - [Demo workflow](#demo-workflow)
 - [Repository structure](#repository-structure)
+- [Documentation](#documentation)
 - [API reference](#api-reference)
-- [Testing](#testing)
+- [Automated testing](#automated-testing)
+- [DNS verification benchmark](#dns-verification-benchmark)
 - [Safety and privacy](#safety-and-privacy)
 - [Costs](#costs)
 - [Limitations and roadmap](#limitations-and-roadmap)
@@ -239,10 +241,32 @@ Activate the virtual environment:
 source venv/bin/activate
 ```
 
-Install dependencies and start the application:
+### Dependency management
+
+Reachout separates runtime and development dependencies to keep the application lightweight and maintainable.
+
+| File | Purpose | Dependencies |
+| --- | --- | --- |
+| `requirements.txt` | Required to run the application | Flask, dnspython, pypdf |
+| `requirements-dev.txt` | Additional dependencies for development and testing | pytest |
+
+Install runtime dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+Install additional development dependencies if you want to run the automated tests:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+### Running the application
+
+Start the Flask development server:
+
+```bash
 python app.py
 ```
 
@@ -283,6 +307,8 @@ Reachout/
 │   ├── default_profile.json      # Demo profile
 │   └── startups.json             # Startup and founder catalogue
 ├── docs/
+│   ├── METHODOLOGY.md            # Engineering methodology
+│   ├── SUBMISSION.md             # Assignment submission notes
 │   └── verification-sample.json  # Saved DNS benchmark
 ├── engine/
 │   ├── __init__.py
@@ -296,8 +322,8 @@ Reachout/
 │   └── app.js                    # UI interactions and API requests
 ├── tests/
 │   └── test_engine.py            # Engine unit tests
-├── requirements.txt
-├── requirements-dev.txt
+├── requirements.txt             # Runtime dependencies
+├── requirements-dev.txt         # Development and testing dependencies
 ├── .gitignore
 └── README.md
 ```
@@ -335,22 +361,82 @@ Example matching request (after saving a profile):
 curl -X POST http://127.0.0.1:5000/api/match -H "Content-Type: application/json" -d '{"sector":"fintech"}'
 ```
 
-## Testing
+## Automated testing
+
+Reachout uses pytest to validate its core matching, email generation, email discovery and safety logic.
+
+Ensure both runtime and development dependencies are installed:
 
 ```bash
+python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
+```
+
+Run the automated test suite from the project root:
+
+```bash
 python -m pytest -v
 ```
 
-The existing six tests cover ranking with shared education and skills, filters and score consistency, grounded alumni drafts, avoidance of invented school claims, startup-domain and test-mode guards, and address-pattern priors. They do not constitute full API, browser or SMTP integration coverage.
+The `-v` flag enables verbose output, displaying each test case and its result individually.
 
-Run a fresh DNS benchmark separately:
+### Test coverage
+
+| Test | Purpose |
+| --- | --- |
+| Founder ranking | Validates ranking based on shared education and skills. |
+| Filtering and scoring | Validates filtering and score consistency. |
+| Grounded email generation | Ensures alumni drafts use available profile facts. |
+| Unsupported claim prevention | Checks that invented educational claims are not generated. |
+| Recipient safety | Validates startup-domain restrictions and test-mode requirements. |
+| Email pattern generation | Validates candidate email patterns and heuristic weights. |
+
+The six existing test cases are located in `tests/test_engine.py`. They do not constitute full API, browser or SMTP integration coverage.
+
+## DNS verification benchmark
+
+Reachout includes a standalone benchmarking utility to evaluate the email infrastructure of startups in its database.
+
+Run the benchmark from the project root:
 
 ```bash
 python -m engine.verifier
 ```
 
-This requires internet access and overwrites `docs/verification-sample.json` with the new results.
+### Benchmark workflow
+
+1. Load startup domains from `data/startups.json`.
+2. Perform concurrent DNS lookups using a thread pool with eight workers by default.
+3. Check MX, SPF and DMARC records.
+4. Identify likely email service providers.
+5. Measure individual domain lookup latency and total execution time.
+6. Generate a structured JSON benchmark report.
+
+### Benchmark output
+
+The results are saved to:
+
+```text
+docs/verification-sample.json
+```
+
+A previously recorded benchmark is described in the [Benchmark results](#benchmark-results) section.
+
+Running the benchmark again overwrites the existing JSON report. Results may vary depending on network conditions, DNS availability and resolver performance. Update the documented figures if you choose to publish a new benchmark snapshot.
+
+The benchmark requires an active internet connection but does not require API keys or paid verification services.
+
+**Important:** DNS verification validates domain-level email infrastructure. It does not confirm individual founder mailbox existence or deliverability. No emails are sent during benchmarking.
+
+### Quick command reference
+
+| Command | Purpose |
+| --- | --- |
+| `python -m pip install -r requirements.txt` | Install runtime dependencies. |
+| `python -m pip install -r requirements-dev.txt` | Install development and testing dependencies. |
+| `python app.py` | Start the Flask application. |
+| `python -m pytest -v` | Execute the automated test suite. |
+| `python -m engine.verifier` | Execute the DNS verification benchmark. |
 
 ## Safety and privacy
 
