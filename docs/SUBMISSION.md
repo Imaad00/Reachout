@@ -21,7 +21,7 @@ I built Reachout with a seed database of 20 Indian startups and 32 founders acro
 
 The tool generates six heuristically ranked email patterns from a founder's name and company domain, then checks MX, SPF and DMARC records using dnspython. My saved benchmark covers 20 domains: all 20 had MX, SPF and DMARC records, with a median lookup of 327 ms and a total runtime of 4.56 seconds. These checks establish domain-level signals, not mailbox existence. Every candidate address remains labelled unverified. Pattern weights are heuristics, not measured deliverability probabilities. The benchmark is a saved historical result, not a fresh check.
 
-For production, I would use published business contact information where available and a compliant bulk mailbox verifier for the top one or two patterns. The illustrative budget is $2–$10 per 1,000 founders, subject to vendor pricing, catch-all checks and actual usage. No paid verification service is integrated in the prototype. Domain checks can be cached by domain; mailbox checks must be cached separately by address.
+For production, I would use published business contact information where available and a compliant bulk mailbox verifier for the top one or two patterns. At an assumed low-volume rate of $0.003–$0.01 per check, 1,000–2,000 checks cost an estimated $3–$20 per 1,000 founders, excluding minimum purchases and extra checks. A reported ZeroBounce package of 2,000 credits for $39 illustrates a premium-provider alternative. Confirm current pricing and credit rules before purchase: [ZeroBounce](https://www.zerobounce.net/pricing), [Bouncer](https://www.usebouncer.com/pricing/), [DeBounce](https://debounce.com/pricing/). No paid verification service is integrated in the prototype. Domain checks can be cached by domain; mailbox checks must be cached separately by address.
 
 ## 3. Optional: beyond the product
 
@@ -42,7 +42,9 @@ See the [README](../README.md), [methodology](METHODOLOGY.md) and [saved DNS ben
 - [ ] Publish the repository and verify that README setup works from a clean clone.
 - [ ] Remove personal profile data from the tracked default profile; use a fictional demo profile.
 - [ ] Ensure virtual environments, databases, credentials and outbox files are not tracked.
-- [ ] Run the automated engine tests and manually verify the full workflow with a safe local test.
+- [x] Run the automated engine tests (six passed) and complete a self-addressed test email.
+- [x] Explore the Mapped reference tool.
+- [x] Confirm public GitHub access.
 - [ ] Check founder records against public sources and review draft claims.
 - [ ] Copy METHODOLOGY.md into a separate Google Doc and enable anyone-with-link viewer access.
 - [ ] Check both links in an incognito window.

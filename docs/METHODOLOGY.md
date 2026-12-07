@@ -7,7 +7,7 @@
 
 I understood the brief as a candidate-first outreach workflow: capture a user's background, identify relevant founders at Indian startups, draft personalised messages and track outcomes. The main challenge is relevance and trust rather than simply generating email text.
 
-Using Mapped as the product reference described in the brief, I organised Reachout around Background, People, Email Studio, Email Lab and Tracker. I prioritised a small, explainable engine and a complete local workflow over a large dataset or paid AI integration. The separate Email Lab makes uncertainty about founder addresses visible before outreach.
+After signing up for and exploring Mapped as the product reference, I organised Reachout around Background, People, Email Studio, Email Lab and Tracker. I prioritised a small, explainable engine and a complete local workflow over a large dataset or paid AI integration. The separate Email Lab makes uncertainty about founder addresses visible before outreach.
 
 ## 2. Data sourcing
 
@@ -74,14 +74,16 @@ Source: `docs/verification-sample.json`. The CLI uses up to eight workers and ca
 
 I would first look for publicly published business contact information, then use a compliant mailbox verification service for the top one or two candidate patterns. Ambiguous and catch-all results would remain unverified unless stronger evidence becomes available. I would avoid self-run SMTP probing and respect provider terms.
 
-| Component per 1,000 founders | Illustrative cost (USD) |
-| --- | ---: |
-| Pattern generation and DNS queries | $0 incremental API fees |
-| 1,000–2,000 mailbox checks at $0.50–$4 per 1,000 | $0.50–$8 |
-| Allowance for additional catch-all checks | $1–$2 |
-| Planning budget (rounded) | $2–$10 |
+| Scenario per 1,000 founders | Checks | Estimated cost (USD) |
+| --- | ---: | ---: |
+| Local pattern generation and DNS checks | — | $0 additional API fees |
+| One candidate per founder | 1,000 | $3–$10 |
+| Two candidates per founder | 2,000 | $6–$20 |
+| All six candidates (not recommended) | 6,000 | $18–$60 |
 
-These are unverified planning assumptions inherited from the initial estimate, not current vendor quotes. Actual catch-all pricing, minimum purchases and labour may increase costs. Domain-level results can be reused; mailbox-level results must be cached separately by address.
+The planning rate of $0.003–$0.01 per check is based on the low-volume pricing research collected for this assignment, not a binding vendor quote. The resulting budget is **$3–$20 per 1,000 founders** for one or two checks each, before minimum credit purchases, additional catch-all checks, taxes and labour. As a premium-provider comparison, a reported ZeroBounce package of 2,000 credits for $39 would cover up to two checks per founder, assuming one credit per check. Confirm live prices and credit rules before purchasing.
+
+Pricing references: [ZeroBounce](https://www.zerobounce.net/pricing), [Bouncer](https://www.usebouncer.com/pricing/), [DeBounce](https://debounce.com/pricing/). These are prospective production expenses; no paid verifier is integrated or required by the prototype. Domain-level results can be reused; mailbox-level results must be cached separately by address.
 
 ## 4. Matching and personalisation
 
@@ -130,7 +132,7 @@ The six engine tests cover ranking, filters, score consistency, email grounding,
 
 The local prototype has no paid API or model-inference charges. It uses the user's existing computer and internet connection. Hosting is not required for the GitHub submission option; any free-tier deployment would depend on provider limits and persistent storage availability.
 
-At 1,000 founders, the illustrative mailbox verification budget is $2–$10, subject to the assumptions above. At scale, I would separately budget database storage, background jobs, email integration, monitoring, data maintenance and verification credits. I would measure cost per verified contact and per useful reply before committing to a provider. No production infrastructure cost has been measured.
+At 1,000 founders, the illustrative mailbox verification budget is $3–$20 before minimum purchases; the reported premium-provider package is $39 for 2,000 credits, subject to the assumptions above. At scale, I would separately budget database storage, background jobs, email integration, monitoring, data maintenance and verification credits. I would measure cost per verified contact and per useful reply before committing to a provider. No production infrastructure cost has been measured.
 
 ## 8. Limitations and trade-offs
 

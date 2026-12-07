@@ -456,7 +456,16 @@ The benchmark requires an active internet connection but does not require API ke
 | DNS lookups | No paid verification API required |
 | Local EML creation | No delivery service required |
 
-For a future 1,000-founder workflow, one or two mailbox checks per founder would mean approximately 1,000–2,000 checks, plus additional handling for uncertain results. An illustrative budget is **USD 2–10 per 1,000 founders**, assuming low-cost verification credits and selective catch-all handling. This is a planning estimate from the original project notes, not a current vendor quote or measured expenditure. Actual pricing, minimum purchases, data sourcing labour, hosting and deliverability costs may increase the total.
+| Scenario per 1,000 founders | Checks | Estimated cost (USD) |
+| --- | ---: | ---: |
+| Local pattern generation and DNS checks | — | $0 additional API fees |
+| One candidate per founder | 1,000 | $3–$10 |
+| Two candidates per founder | 2,000 | $6–$20 |
+| All six candidates (not recommended) | 6,000 | $18–$60 |
+
+The planning rate of $0.003–$0.01 per check is based on the low-volume pricing research collected for this assignment, not a binding vendor quote. The resulting budget is **$3–$20 per 1,000 founders** for one or two checks each, before minimum credit purchases, additional catch-all checks, taxes and labour. As a premium-provider comparison, a reported ZeroBounce package of 2,000 credits for $39 would cover up to two checks per founder, assuming one credit per check. Confirm live prices and credit rules before purchasing.
+
+Pricing references: [ZeroBounce](https://www.zerobounce.net/pricing), [Bouncer](https://www.usebouncer.com/pricing/), [DeBounce](https://debounce.com/pricing/). These are prospective production expenses; no paid verifier is integrated or required by the prototype. Domain-level results can be reused; mailbox-level results must be cached separately by address.
 
 ## Limitations and roadmap
 
