@@ -56,11 +56,18 @@ def build(p, s, fo, tone="builder", angle=""):
         {"claim": f"{s['name']} is {s['blurb']}", "source": "Company database"}
     )
     lead = {
-        "builder": f"{s['name']} is {s['blurb']}, and I build with {', '.join(sk) or 'the same kind of stack'}.",
-        "alumni": (f"We both came through {fo['school']}. " if same else "")
-        + f"{s['name']} is {s['blurb']}, which is why I'm writing.",
-        "hook": f"I've been following {s['name']}: it is {s['blurb']}."
-        + (f" I care about {' and '.join(it)}." if it else ""),
+        "builder": (
+            f"{s['name']} is {s['blurb']}."
+            + (f" I build with {', '.join(sk)}." if sk else "")
+        ),
+        "alumni": (
+            (f"We both came through {fo['school']}. " if same else "")
+            + f"{s['name']} is {s['blurb']}, which is why I'm writing."
+        ),
+        "hook": (
+            f"I came across {s['name']}, which is {s['blurb']}."
+            + (f" I care about {' and '.join(it)}." if it else "")
+        ),
         "short": f"{s['name']} is {s['blurb']}.",
     }[tone]
     ask = {
