@@ -1,0 +1,11 @@
+{
+    "name": "Demo User",
+    "self_email": "demo@example.com",
+    "education": ["B.Tech in Computer Science"],
+    "companies": [],
+    "skills": ["python", "flask", "sql", "docker"],
+    "interests": ["ai", "fintech", "devtools"],
+    "cities": [],
+    "stages": [],
+    "goal": "a software engineering internship"
+}

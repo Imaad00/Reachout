@@ -1,0 +1,54 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode and test/tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Runtime databases and journals
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Generated messages and local exports
+outbox/
+*.eml
+outreach.csv
+outreach.json
+uploads/
+*.log
+
+# Build and editor artifacts
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Superseded local Word drafts
+Reachout Methodology and Engineering Judgment.docx
+Reachout Submission Notes (Tally form).docx
+
+# Keep source data, sanitized demo profile, benchmark and Markdown docs tracked.

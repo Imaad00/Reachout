@@ -1,0 +1,478 @@
+[
+ {
+  "id": "razorpay",
+  "name": "Razorpay",
+  "domain": "razorpay.com",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "payments",
+   "api",
+   "fintech",
+   "sql"
+  ],
+  "blurb": "building payments and banking infrastructure for Indian businesses",
+  "founders": [
+   {
+    "name": "Harshil Mathur",
+    "role": "Co-founder & CEO",
+    "school": "IIT Roorkee"
+   },
+   {
+    "name": "Shashank Kumar",
+    "role": "Co-founder & MD",
+    "school": "IIT Roorkee"
+   }
+  ]
+ },
+ {
+  "id": "zerodha",
+  "name": "Zerodha",
+  "domain": "zerodha.com",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "profitable",
+  "tags": [
+   "fintech",
+   "api",
+   "python",
+   "sql"
+  ],
+  "blurb": "a bootstrapped retail broker that keeps its product lean",
+  "founders": [
+   {
+    "name": "Nithin Kamath",
+    "role": "Founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "postman",
+  "name": "Postman",
+  "domain": "postman.com",
+  "sector": "devtools",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "api",
+   "devtools",
+   "javascript",
+   "node"
+  ],
+  "blurb": "the API platform developers use every day",
+  "founders": [
+   {
+    "name": "Abhinav Asthana",
+    "role": "Co-founder & CEO",
+    "school": "BITS Pilani"
+   }
+  ]
+ },
+ {
+  "id": "zepto",
+  "name": "Zepto",
+  "domain": "zeptonow.com",
+  "sector": "commerce",
+  "city": "Mumbai",
+  "stage": "growth",
+  "tags": [
+   "commerce",
+   "machine learning",
+   "data engineering",
+   "mobility"
+  ],
+  "blurb": "10-minute grocery delivery run on tight logistics and data",
+  "founders": [
+   {
+    "name": "Aadit Palicha",
+    "role": "Co-founder & CEO",
+    "school": "Stanford"
+   },
+   {
+    "name": "Kaivalya Vohra",
+    "role": "Co-founder & CTO",
+    "school": "Stanford"
+   }
+  ]
+ },
+ {
+  "id": "meesho",
+  "name": "Meesho",
+  "domain": "meesho.com",
+  "sector": "commerce",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "commerce",
+   "machine learning",
+   "android",
+   "data engineering"
+  ],
+  "blurb": "social commerce for small sellers across India",
+  "founders": [
+   {
+    "name": "Vidit Aatrey",
+    "role": "Co-founder & CEO",
+    "school": "IIT Delhi"
+   },
+   {
+    "name": "Sanjeev Barnwal",
+    "role": "Co-founder & CTO",
+    "school": "IIT Delhi"
+   }
+  ]
+ },
+ {
+  "id": "groww",
+  "name": "Groww",
+  "domain": "groww.in",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "fintech",
+   "android",
+   "react",
+   "sql"
+  ],
+  "blurb": "making investing simple for first-time Indian investors",
+  "founders": [
+   {
+    "name": "Lalit Keshre",
+    "role": "Co-founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "cred",
+  "name": "CRED",
+  "domain": "cred.club",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "fintech",
+   "design",
+   "android",
+   "payments"
+  ],
+  "blurb": "a design-led credit card and payments app",
+  "founders": [
+   {
+    "name": "Kunal Shah",
+    "role": "Founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "sarvam",
+  "name": "Sarvam AI",
+  "domain": "sarvam.ai",
+  "sector": "ai",
+  "city": "Bengaluru",
+  "stage": "early",
+  "tags": [
+   "ai",
+   "llm",
+   "nlp",
+   "deep learning",
+   "pytorch"
+  ],
+  "blurb": "building language models for Indian languages",
+  "founders": [
+   {
+    "name": "Vivek Raghavan",
+    "role": "Co-founder"
+   },
+   {
+    "name": "Pratyush Kumar",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "hasura",
+  "name": "Hasura",
+  "domain": "hasura.io",
+  "sector": "devtools",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "api",
+   "devtools",
+   "postgres",
+   "sql"
+  ],
+  "blurb": "instant GraphQL APIs on top of your data",
+  "founders": [
+   {
+    "name": "Tanmai Gopal",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Rajoshi Ghosh",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "sprinto",
+  "name": "Sprinto",
+  "domain": "sprinto.com",
+  "sector": "devtools",
+  "city": "Chennai",
+  "stage": "growth",
+  "tags": [
+   "devops",
+   "aws",
+   "api",
+   "product"
+  ],
+  "blurb": "automating security compliance for SaaS teams",
+  "founders": [
+   {
+    "name": "Girish Redekar",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Raghuveer Kancherla",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "atlan",
+  "name": "Atlan",
+  "domain": "atlan.com",
+  "sector": "ai",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "data engineering",
+   "sql",
+   "api",
+   "product"
+  ],
+  "blurb": "a collaborative workspace for data teams",
+  "founders": [
+   {
+    "name": "Prukalpa Sankar",
+    "role": "Co-founder"
+   },
+   {
+    "name": "Varun Banka",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "rapido",
+  "name": "Rapido",
+  "domain": "rapido.bike",
+  "sector": "mobility",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "mobility",
+   "android",
+   "data engineering",
+   "commerce"
+  ],
+  "blurb": "affordable bike-taxi rides across Indian cities",
+  "founders": [
+   {
+    "name": "Aravind Sanka",
+    "role": "Co-founder"
+   },
+   {
+    "name": "Pavan Guntupalli",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "cashfree",
+  "name": "Cashfree Payments",
+  "domain": "cashfree.com",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "payments",
+   "api",
+   "fintech",
+   "java"
+  ],
+  "blurb": "payments and payouts APIs for Indian businesses",
+  "founders": [
+   {
+    "name": "Akash Sinha",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Reeju Datta",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "slice",
+  "name": "slice",
+  "domain": "sliceit.com",
+  "sector": "fintech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "fintech",
+   "android",
+   "payments",
+   "design"
+  ],
+  "blurb": "a payments and banking app for young Indians",
+  "founders": [
+   {
+    "name": "Rajan Bajaj",
+    "role": "Founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "pocketfm",
+  "name": "Pocket FM",
+  "domain": "pocketfm.com",
+  "sector": "audio",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "audio",
+   "machine learning",
+   "android",
+   "product"
+  ],
+  "blurb": "audio series and storytelling at scale",
+  "founders": [
+   {
+    "name": "Rohan Nayak",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Prateek Dixit",
+    "role": "Co-founder & CTO"
+   }
+  ]
+ },
+ {
+  "id": "unacademy",
+  "name": "Unacademy",
+  "domain": "unacademy.com",
+  "sector": "edtech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "edtech",
+   "android",
+   "product",
+   "react"
+  ],
+  "blurb": "live online learning for exam preparation",
+  "founders": [
+   {
+    "name": "Gaurav Munjal",
+    "role": "Co-founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "lenskart",
+  "name": "Lenskart",
+  "domain": "lenskart.com",
+  "sector": "commerce",
+  "city": "Delhi",
+  "stage": "late",
+  "tags": [
+   "commerce",
+   "computer vision",
+   "product",
+   "design"
+  ],
+  "blurb": "eyewear built around tech, retail and in-house manufacturing",
+  "founders": [
+   {
+    "name": "Peyush Bansal",
+    "role": "Co-founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "wysa",
+  "name": "Wysa",
+  "domain": "wysa.com",
+  "sector": "healthtech",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "healthtech",
+   "nlp",
+   "ai",
+   "mental health"
+  ],
+  "blurb": "an AI-supported mental health companion",
+  "founders": [
+   {
+    "name": "Jo Aggarwal",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Ramakant Vempati",
+    "role": "Co-founder"
+   }
+  ]
+ },
+ {
+  "id": "apna",
+  "name": "apna",
+  "domain": "apna.co",
+  "sector": "hiring",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "hiring",
+   "product",
+   "android",
+   "machine learning"
+  ],
+  "blurb": "a jobs and professional network for India's workforce",
+  "founders": [
+   {
+    "name": "Nirmit Parikh",
+    "role": "Founder & CEO"
+   }
+  ]
+ },
+ {
+  "id": "scaler",
+  "name": "Scaler",
+  "domain": "scaler.com",
+  "sector": "hiring",
+  "city": "Bengaluru",
+  "stage": "growth",
+  "tags": [
+   "edtech",
+   "hiring",
+   "react",
+   "node"
+  ],
+  "blurb": "tech upskilling and placements for software engineers",
+  "founders": [
+   {
+    "name": "Abhimanyu Saxena",
+    "role": "Co-founder"
+   },
+   {
+    "name": "Anshuman Singh",
+    "role": "Co-founder"
+   }
+  ]
+ }
+]

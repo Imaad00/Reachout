@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>reachout: cold emails to Indian startup founders</title>
+    <script>
+      try {
+        if (
+          localStorage.theme === "dark" ||
+          (!localStorage.theme &&
+            matchMedia("(prefers-color-scheme:dark)").matches)
+        )
+          document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas: oklch(0.965 0.006 95);
+        --card: #fff;
+        --tray: oklch(0.94 0.007 95);
+        --muted: oklch(0.95 0.006 95);
+        --hover: oklch(0.92 0.008 95);
+        --fg: oklch(0.2 0.012 255);
+        --fg2: oklch(0.4 0.012 255);
+        --mut: oklch(0.5 0.012 255);
+        --primary: oklch(0.22 0.02 255);
+        --primary-fg: oklch(0.985 0.004 95);
+        --accent: oklch(0.53 0.11 185);
+        --accent-soft: oklch(0.95 0.035 185);
+        --accent-ink: oklch(0.4 0.09 185);
+        --border: oklch(0.9 0.006 95);
+        --strong: oklch(0.72 0.01 95);
+        --bad: oklch(0.5 0.17 28);
+        --bad-soft: oklch(0.95 0.03 28);
+        --dot: oklch(0.2 0.012 255/0.11);
+        --glow: oklch(0.85 0.07 185/0.25);
+        --sh: 0 1px 2px oklch(0.2 0.01 255/0.06);
+        --sh2:
+          0 24px 48px -18px oklch(0.2 0.01 255/0.2),
+          0 2px 6px oklch(0.2 0.01 255/0.06);
+        --f: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --m: "Geist Mono", ui-monospace, Consolas, monospace;
+      }
+      .dark {
+        color-scheme: dark;
+        --canvas: oklch(0.16 0.008 255);
+        --card: oklch(0.215 0.009 255);
+        --tray: oklch(0.18 0.008 255);
+        --muted: oklch(0.265 0.009 255);
+        --hover: oklch(0.3 0.01 255);
+        --fg: oklch(0.96 0.004 95);
+        --fg2: oklch(0.8 0.008 255);
+        --mut: oklch(0.7 0.01 255);
+        --primary: oklch(0.96 0.004 95);
+        --primary-fg: oklch(0.17 0.008 255);
+        --accent: oklch(0.74 0.12 185);
+        --accent-soft: oklch(0.27 0.045 185);
+        --accent-ink: oklch(0.85 0.09 185);
+        --border: oklch(1 0 0/0.1);
+        --strong: oklch(1 0 0/0.22);
+        --bad: oklch(0.75 0.15 28);
+        --bad-soft: oklch(0.27 0.05 28);
+        --dot: oklch(1 0 0/0.1);
+        --glow: oklch(0.5 0.08 185/0.2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 70px;
+      }
+      body {
+        margin: 0;
+        font: 14.5px/1.55 var(--f);
+        color: var(--fg);
+        background: var(--canvas);
+        background-image:
+          radial-gradient(var(--dot) 1px, transparent 1.2px),
+          radial-gradient(60% 260px at 50% 0, var(--glow), transparent);
+        background-size:
+          24px 24px,
+          100% 100%;
+        background-attachment: fixed;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        padding: 8px 14px;
+        border-radius: 8px;
+        z-index: 20;
+      }
+      .skip:focus {
+        left: 8px;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 0 clamp(14px, 3vw, 32px);
+        background: color-mix(in oklab, var(--canvas) 82%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        all: unset;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 8px;
+      }
+      .brand b {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-size: 15px;
+      }
+      .brand small {
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--primary);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--sh);
+      }
+      .mark i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: -6px 5px 0 -1px var(--primary-fg);
+      }
+      .pills {
+        display: flex;
+        gap: 2px;
+        padding: 4px;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: auto;
+      }
+      .pills button {
+        all: unset;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: var(--fg2);
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .pills button:hover {
+        background: var(--hover);
+      }
+      .pills button.on {
+        background: var(--card);
+        color: var(--fg);
+        box-shadow: var(--sh);
+      }
+      .pills svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .pills em {
+        font: 500 11px var(--m);
+        font-style: normal;
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+        padding: 1px 6px;
+        border-radius: 99px;
+      }
+      .tools button {
+        all: unset;
+        cursor: pointer;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+      .tools button:hover {
+        background: var(--hover);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 34px clamp(14px, 3vw, 32px) 80px;
+      }
+      h2 {
+        font: 600 28px/1.15 var(--f);
+        letter-spacing: -0.03em;
+        margin: 0 0 6px;
+      }
+      .sub {
+        color: var(--mut);
+        margin: 0 0 22px;
+        max-width: 64ch;
+      }
+      .sub a {
+        color: var(--accent-ink);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 14px;
+        box-shadow: var(--sh);
+      }
+      label {
+        display: block;
+        font-weight: 500;
+        margin: 14px 0 5px;
+        color: var(--fg2);
+      }
+      label:first-child {
+        margin-top: 0;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid var(--strong);
+        border-radius: 9px;
+        font: inherit;
+        color: inherit;
+        background: var(--card);
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--accent);
+      }
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .btn {
+        all: unset;
+        box-sizing: border-box;
+        cursor: pointer;
+        padding: 9px 16px;
+        border-radius: 9px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        font-weight: 500;
+        box-shadow: var(--sh);
+        transition:
+          transform 0.12s,
+          opacity 0.12s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+      .btn.alt {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--strong);
+      }
+      .btn.alt:hover {
+        background: var(--hover);
+        opacity: 1;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .hint {
+        color: var(--mut);
+        font-size: 13px;
+      }
+      code,
+      kbd {
+        font: 500 12px var(--m);
+        background: var(--muted);
+        padding: 1px 6px;
+        border-radius: 5px;
+      }
+      .chip {
+        display: inline-block;
+        padding: 1px 9px;
+        border-radius: 99px;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        margin: 2px 4px 2px 0;
+        color: var(--fg2);
+      }
+      .chip.thread {
+        background: var(--accent-soft);
+        border-color: transparent;
+        color: var(--accent-ink);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 30px 1fr 96px;
+        gap: 14px;
+        align-items: center;
+        padding: 14px 16px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--card);
+        margin-bottom: 8px;
+        box-shadow: var(--sh);
+        transition:
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      .row:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .rk {
+        font: 500 13px var(--m);
+        color: var(--mut);
+      }
+      .nm {
+        font-weight: 600;
+      }
+      .co {
+        color: var(--mut);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .sig {
+        display: flex;
+        gap: 3px;
+        justify-content: flex-end;
+        margin-top: 5px;
+      }
+      .sig i {
+        width: 13px;
+        height: 6px;
+        border-radius: 2px;
+        background: var(--hover);
+      }
+      .sig i.f {
+        background: var(--accent);
+      }
+      .sc {
+        font: 500 13px var(--m);
+        text-align: right;
+      }
+      .meter {
+        height: 6px;
+        background: var(--hover);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+      }
+      aside {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(450px, 100%);
+        height: 100vh;
+        background: var(--canvas);
+        border-left: 1px solid var(--border);
+        padding: 24px;
+        overflow: auto;
+        transform: translateX(102%);
+        transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+        z-index: 30;
+        box-shadow: var(--sh2);
+      }
+      aside.open {
+        transform: none;
+      }
+      .cand {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font: 13.5px var(--m);
+      }
+      .cand .hint {
+        font-family: var(--f);
+      }
+      .dim {
+        display: grid;
+        grid-template-columns: 116px 1fr 50px;
+        gap: 10px;
+        align-items: center;
+        font-size: 13.5px;
+        margin: 7px 0;
+      }
+      .dim span:last-child {
+        font: 12.5px var(--m);
+        text-align: right;
+      }
+      .seg {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        margin-bottom: 14px;
+      }
+      .seg button {
+        all: unset;
+        cursor: pointer;
+        padding: 6px 13px;
+        border-radius: 8px;
+        font-weight: 500;
+        color: var(--fg2);
+      }
+      .seg button.on {
+        background: var(--card);
+        color: var(--fg);
+        box-shadow: var(--sh);
+      }
+      .seg button:focus-visible {
+        outline: 2px solid var(--accent);
+      }
+      .chk {
+        display: flex;
+        gap: 8px;
+        font-size: 13.5px;
+        margin: 6px 0;
+      }
+      .chk b {
+        color: var(--accent);
+      }
+      .chk.bad b {
+        color: var(--bad);
+      }
+      .fact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13.5px;
+      }
+      .fact:last-child {
+        border: 0;
+      }
+      .studio {
+        display: grid;
+        grid-template-columns: 1fr 310px;
+        gap: 14px;
+        align-items: start;
+      }
+      .kan {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(190px, 1fr));
+        gap: 10px;
+        overflow: auto;
+        padding: 10px;
+        background: var(--tray);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+      .col h3 {
+        font: 600 13px var(--f);
+        margin: 2px 4px 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .kc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 11px;
+        margin-bottom: 8px;
+        font-size: 13.5px;
+        box-shadow: var(--sh);
+      }
+      .kc select,
+      .kc input {
+        padding: 5px 8px;
+        font-size: 13px;
+        margin-top: 7px;
+      }
+      .kc .btn {
+        padding: 4px 10px;
+        font-size: 12.5px;
+        margin-top: 7px;
+      }
+      .stat {
+        display: inline-block;
+        margin-right: 26px;
+      }
+      .stat b {
+        font: 600 26px var(--f);
+        letter-spacing: -0.03em;
+        display: block;
+      }
+      .empty {
+        padding: 36px;
+        text-align: center;
+        color: var(--mut);
+        border: 1px dashed var(--strong);
+        border-radius: 14px;
+        background: color-mix(in oklab, var(--card) 60%, transparent);
+      }
+      #toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        background: var(--primary);
+        color: var(--primary-fg);
+        padding: 10px 18px;
+        border-radius: 10px;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        z-index: 40;
+        box-shadow: var(--sh2);
+      }
+      #toast.on {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+      @media (max-width: 900px) {
+        .studio {
+          grid-template-columns: 1fr;
+        }
+        .brand small {
+          display: none;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <button class="brand" onclick="go(0)" aria-label="reachout home">
+        <span class="mark" aria-hidden="true"><i></i></span><b>reachout</b
+        ><small>Founder outreach</small>
+      </button>
+      <nav class="pills" id="steps" aria-label="Primary"></nav>
+      <div class="tools">
+        <button
+          id="theme"
+          onclick="toggleTheme()"
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          ◐
+        </button>
+      </div>
+    </header>
+    <main id="main"></main>
+    <aside id="drawer" aria-label="Person profile"></aside>
+    <div id="toast" role="status"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
