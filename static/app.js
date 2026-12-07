@@ -337,7 +337,11 @@ async function testSend() {
     );
     await api(
       "/api/outreach",
-      J({ sid: st.cur.sid, fidx: st.cur.fidx, status: "Test sent" }),
+      J({
+        sid: st.cur.sid,
+        fidx: st.cur.fidx,
+        status: r.sent_to_self ? "Test sent" : "Drafted",
+      }),
     );
     toast(
       r.sent_to_self
