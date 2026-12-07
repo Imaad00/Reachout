@@ -11,11 +11,41 @@ Using Mapped as the product reference described in the brief, I organised Reacho
 
 ## 2. Data sourcing
 
-The seed database (`data/startups.json`) contains 20 startups and 32 founders across sectors including fintech, AI, developer tools, commerce, mobility, education, health and hiring. I selected engineering-oriented companies with clear products and a mix of stages relevant to my interests.
+### Dataset overview and selection
 
-Each company record contains an identifier, name, domain, sector, city, stage, tags, description and founder records (name, role and school where available). The dataset was compiled from publicly known company information rather than a scraping pipeline. It does not include confirmed founder email addresses.
+Reachout uses a locally maintained seed catalogue of 20 startups and 32 founder records from the Indian startup ecosystem, stored in `data/startups.json`. I prioritised a small, technology-oriented sample relevant to software engineering, backend development, AI/ML and product development rather than a large contact database.
 
-The current JSON does not contain source URLs or verification dates for individual records. Before production use, I would check official company pages and public founder biographies, record the source and date for each fact, and remove unsupported information. DNS validation checks domains, not founder identities or employment history.
+Examples include Razorpay, Zerodha, Groww, CRED and Cashfree Payments in fintech; Sarvam AI and Atlan in AI and data; Postman, Hasura and Sprinto in developer tools and infrastructure; and Zepto, Meesho and Rapido in commerce and mobility. The catalogue includes different company stages and locations to support filtering.
+
+### Data collection and reference sources
+
+The initial dataset is a curated seed catalogue of publicly known company and founder information, not an automated scraping pipeline or commercial contact database. The original collection history is not recorded, so I cannot attribute every field to a specific source.
+
+The following public reference pages are suitable starting points for corroborating selected records. They are not a record of the original collection process or evidence that every field has been independently verified.
+
+| Company | Public reference | Information to corroborate |
+| --- | --- | --- |
+| Razorpay | [Official company page](https://razorpay.com/about/) | Company focus and founder background |
+| Razorpay | [Y Combinator directory](https://www.ycombinator.com/companies/razorpay) | Company and founder information |
+| Zerodha | [Official company page](https://zerodha.com/about/) | Founder and business background |
+| Postman | [Official company page](https://www.postman.com/company/about-postman/) | Founder and API platform information |
+| Sarvam AI | [Official website](https://www.sarvam.ai/) | Company and AI focus |
+
+### Dataset structure
+
+Each startup record contains an identifier, name, domain, sector, city, stage, relevance tags, description and associated founder records. Each founder record contains a name, role and educational institution where available. JSON keeps the catalogue inspectable and easy to extend without external APIs.
+
+### Data quality and validation
+
+Company descriptions, sectors and tags support personalised recommendations. Tags are relevance signals, not independently confirmed internal technology stacks. Missing educational fields are left absent rather than inferred by the matching engine. The catalogue does not store confirmed founder email addresses.
+
+The saved DNS benchmark identified MX, SPF and DMARC records across all 20 domains. These checks validate published email infrastructure, not founder identities, employment history or individual mailboxes.
+
+### Limitations and future improvements
+
+The catalogue is not a continuously updated directory. Individual records lack source URLs, verification timestamps and complete employment histories. Before production use, I would corroborate each fact against official company pages and permitted public directories, record source URLs and review dates, remove unsupported information, deduplicate records and introduce freshness and confidence indicators.
+
+This approach prioritises relevance, transparency, low operational cost and responsible data handling over unnecessary data volume.
 
 ## 3. Email-finding method
 
@@ -94,7 +124,7 @@ Data flow: CV or text → editable profile → ranked founders → profile and a
 
 The tracker stores status, notes, follow-up timestamps and event history. The test-send route requires an explicit test flag and rejects known startup domains and subdomains. It writes an EML file locally and optionally uses configured SMTP. The revised SMTP branch restricts the recipient to the configured SMTP user address, and the tracker distinguishes saved drafts from successful test sends. This does not independently establish mailbox ownership; local-only mode remains safest.
 
-The six engine tests cover ranking, filters, score consistency, email grounding, shared-school handling, send guards and pattern weights. Browser automation and full API integration tests are not included.
+The six engine tests cover ranking, filters, score consistency, email grounding, shared-school handling, send guards and pattern weights. All six passed in my final local test run, and I completed a self-addressed test email. Browser automation and full API integration tests are not included.
 
 ## 7. Costs
 
@@ -111,7 +141,7 @@ At 1,000 founders, the illustrative mailbox verification budget is $2–$10, sub
 - Template drafts and lint checks are not guarantees of truth; edited drafts still require review.
 - No authentication, tenant isolation, independent recipient ownership verification or automatic reply detection. Follow-up dates are stored, not scheduled notifications.
 - SQLite and local outbox are appropriate for a local demo, not a multi-user service. Real sending should remain disabled for the assignment.
-- Six engine tests exist; browser and production-scale testing remain future work.
+- All six engine tests passed in the final local run; browser and production-scale testing remain future work.
 
 I prioritised a working, inexpensive workflow over embeddings, OAuth sending and a larger database.
 
