@@ -360,6 +360,15 @@ def api_send_test():
     (BASE / "outbox" / f"{int(time.time())}.eml").write_bytes(bytes(msg))
     sent = False
     if os.environ.get("SMTP_HOST"):
+        if me != os.environ.get("SMTP_USER", "").strip().lower():
+            return (
+                jsonify(
+                    {
+                        "error": "Test emails can only be sent to your configured SMTP address."
+                    }
+                ),
+                403,
+            )
         with smtplib.SMTP(
             os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PORT", 587))
         ) as s:
