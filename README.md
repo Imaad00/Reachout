@@ -302,6 +302,12 @@ Reachout/
 └── README.md
 ```
 
+## Documentation
+
+- [Methodology and Engineering Judgment](docs/METHODOLOGY.md)
+- [Assignment Submission Notes](docs/SUBMISSION.md)
+- [DNS Verification Benchmark](docs/verification-sample.json)
+
 Runtime files such as `outreach.db`, `outbox/`, virtual environments and caches should remain outside version control.
 
 ## API reference
